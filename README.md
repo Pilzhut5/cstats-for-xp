@@ -44,7 +44,7 @@ Pull requests to cstats are welcome as long as no AI written or assisted content
 
 ## Credits
 
-Pilzhut5 - cstats for XP project lead, contribution of Debian build scripts & .desktop file
+Pilzhut5 - cstats for XP project lead, contribution of .deb build scripts, .desktop file, improvements to RetroMC village list formatting
 
 SvGaming - upstream cstats project lead
 
