@@ -10,7 +10,7 @@ To run cstats on newer operating systems, check out [cstats](https://github.com/
 
 ## Running the program (recommended way)
 
-Go to the "Releases" option, and grab the EXE file of the latest release. Keep in mind the file will likely be falsely detected as malware due to pyinstaller being frequently detected as a false positive. If you would like to avoid this, you can run the python file directly as described below.
+Go to the "Releases" option, and grab the EXE file of the latest release. Keep in mind the file will likely be falsely detected as malware due to PyInstaller being frequently detected as a false positive. If you would like to avoid this, you can run the python file directly as described below.
 
 ## Running the program directly on Windows XP
 
@@ -44,7 +44,7 @@ Pull requests to cstats are welcome as long as no AI written or assisted content
 
 ## Credits
 
-Pilzhut5 - cstats for XP project lead, contribution of .deb build scripts, .desktop file, improvements to RetroMC village list formatting
+Pilzhut5 - cstats for XP project lead, contribution of .deb build scripts and .desktop file, general improvements
 
 SvGaming - upstream cstats project lead
 
