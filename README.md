@@ -44,7 +44,7 @@ Pull requests to cstats are welcome as long as no AI written or assisted content
 
 ## Credits
 
-Pilzhut5 - cstats for XP project lead, contribution of .deb build scripts and .desktop file, general improvements
+Pilzhut5 - cstats for XP project lead, contribution of .deb build scripts and .desktop file, general additions & improvements
 
 SvGaming - upstream cstats project lead
 
