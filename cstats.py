@@ -332,7 +332,7 @@ def randomquote():
         "\"admin\" - bb771",
         "\"anyone wanna place a hit on someone\" - bb771",
         "\"isle\" - tronitas46",
-        "\"No encontrado ;)\" - The RetroMC API",
+        "\"No encontrado ;)\" - The RetroMC API"
     ]
 
     print(c.yellow + splashes[random.randint(0, len(splashes) - 1)] + c.reset)
@@ -602,12 +602,51 @@ class RetroMC:
     @staticmethod
     def countries():
         request, status = getapi("https://statistics.retromc.org/api/countries")
-        print("Displaying a list of all countries.\n\nOutput format:\n# | Country | Players | Active | Playtime | Distance | Economy | Active Economy | Placed | Broken | Mobs | Kills | Deaths\n")
         countryCount = len(request["data"])
+        widths = {
+            "country": 7,
+            "players": 7,
+            "activePlayers": 6,
+            "playTime": 8,
+            "metersTraveled": 8,
+            "economy": 7,
+            "activeEconomy": 14,
+            "blocksPlaced": 6,
+            "blocksDestroyed": 6,
+            "creaturesKilled": 4,
+            "playersKilled": 5,
+            "playerDeaths": 6
+            }
+        #print(request["data"])
+        for country in request["data"]:
+            #print(country)
+            for stat in country:
+                if isinstance(country[stat], str):
+                    w = len(country[stat])
+                else:
+                    if country[stat] == round(country[stat]):
+                        w = len(str(country[stat]))
+                    else:
+                        w = len("{:.2f}".format(country[stat]))
+                if widths[stat] < w:
+                    widths[stat] = w
+                    #print(w)
+        #print(widths)
+
+        print("Displaying a list of all countries.\n")
+        print("{:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}}".format("#", len(str(countryCount)), "COUNTRY", widths["country"], "PLAYERS", widths["players"], "ACTIVE", widths["activePlayers"], "PLAYTIME", widths["playTime"], "DISTANCE", widths["metersTraveled"], "ECONOMY", widths["economy"], "ACTIVE ECONOMY", widths["activeEconomy"], "PLACED", widths["blocksPlaced"], "BROKEN", widths["blocksDestroyed"], "MOBS", widths["creaturesKilled"], "KILLS", widths["playersKilled"], "DEATHS", widths["playerDeaths"]))
         for i in range(countryCount):
-            print(i+1, end="")
+            print("{:{}}".format(i+1, len(str(countryCount))), end="")
             for stat in ("country", "players", "activePlayers", "playTime", "metersTraveled", "economy", "activeEconomy", "blocksPlaced", "blocksDestroyed", "creaturesKilled", "playersKilled", "playerDeaths"):
-                print(" | " + str(request["data"][i][stat]), end="")
+                rawdata = request["data"][i][stat]
+                if isinstance(rawdata, str):
+                    data = rawdata
+                else:
+                    if rawdata == round(rawdata):
+                        data = str(rawdata)
+                    else:
+                        data = "{:.2f}".format(rawdata)
+                print(" | {:{}}".format(data, widths[stat]), end="")
             print()
         print("\nTotal country count: " + str(countryCount) + "\n")
 
