@@ -265,10 +265,16 @@ def updateCache():
                 UUIDs.add(line[:-1])
     with open(confpath + "uuidusernamecache", "w+") as cache:
         cache.write("")
-    for i, uuid in enumerate(UUIDs):
-        columns = os.get_terminal_size().columns
-        lines = os.get_terminal_size().lines
-        updateScreen = """{:^52}
+    if len(UUIDs) == 0:
+        print(c.yellow + "Cache empty, nothing to update." + c.reset)
+        entertocontinue()
+    else:
+        for i, uuid in enumerate(UUIDs):
+            columns = os.get_terminal_size().columns
+            lines = os.get_terminal_size().lines
+            upperSpace = (lines - 10) // 2
+            leftSpace = (columns - 52) // 2
+            updateScreen = """{:^52}
 {}{:^52}{}
 
 {}
@@ -282,10 +288,12 @@ def updateCache():
                  " Total UUIDs:", str(len(UUIDs)),
                  "Currently at:", i+1,
                  progressindicator(i+1))
-        cls()
-        print("{:^{}}".format(updateScreen, columns))
-        uuidtousername(uuid)
-    entertocontinue()
+            cls()
+            print("\n"*(upperSpace-1))
+            for line in updateScreen.split("\n"):
+                print(" "*leftSpace + line)
+            uuidtousername(uuid)
+        entertocontinue()
 
 def progressbar(percentage):
     base = "[" + "{:50}".format("="*(percentage//2)) + "]"
