@@ -46,7 +46,7 @@ Pull requests to cstats are welcome as long as no AI written or assisted content
 
 SvGaming - upstream cstats project lead
 
-Pilzhut5 - cstats for XP project lead, contribution of .deb build scripts and .desktop file, general additions & improvements
+Pilzhut5 - cstats for XP project lead, contribution of .deb build scripts, .desktop file, charts, location map, RetroMC countries and other stuff
 
 Noggisoggi - Creator of player list script which cstats is based on
 
