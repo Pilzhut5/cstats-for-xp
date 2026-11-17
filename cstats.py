@@ -121,6 +121,8 @@ def generateconfig(confoption):
         conf["general"]["showLocationMaps"] = "True"
     elif confoption == "showCharts":
         conf["general"]["showCharts"] = "True"
+    elif confoption == "compactLists":
+        conf["general"]["compactLists"] = "False"
 
     confini = open(confpath + "config.ini", "w")
     conf.write(confini)
@@ -134,6 +136,7 @@ def generateallconfigs():
     generateconfig("defaultSubMenu")
     generateconfig("showLocationMaps")
     generateconfig("showCharts")
+    generateconfig("compactLists")
 
 def readconfig(confcategory, confoption):
     global confvalues
@@ -176,6 +179,7 @@ def readallconfigs():
     readconfig("general", "defaultSubMenu")
     readconfig("general", "showCharts")
     readconfig("general", "showLocationMaps")
+    readconfig("general", "compactLists")
 
 def getapi(url, verify = True):
     request = requests.get(url, verify = verify)
@@ -485,25 +489,29 @@ class RetroMC:
     @staticmethod
     def villagelist():
         request, status = getapi("https://api.retromc.org/api/v1/village/getVillageList")
-        totalcount = len(request["villages"])
-        nameColonWidth = 0
-        for i in range(0, totalcount):
-            nameLength = len(request["villages"][i]["name"])
-            if nameLength > nameColonWidth:
-                nameColonWidth = nameLength
-        listfmt = "{name:{nameColWidth}} | {owner:36} | {villageuuid}"
-
         print("Displaying list of " + c.aqua + "all" + c.reset + " RetroMC villages.\n")
-        #print("Total village count: " + str(totalcount) + "\n")
-        print("{:^{}} | {:^36} | {:^36}".format("VILLAGE NAME", nameColonWidth, "VILLAGE OWNER", "VILLAGE UUID"))
+        totalcount = len(request["villages"])
+        if confvalues["compactLists"] == True:
+            print("\nOutput format:\nVillage name | Village owner | Village UUID\n")
+            for i in range(totalcount):
+                print(request["villages"][i]["name"] + " | " + uuidtousername(request["villages"][i]["owner"]) + "|" + request["villages"][i]["uuid"])
+        else:
+            nameColonWidth = 0
+            for i in range(0, totalcount):
+                nameLength = len(request["villages"][i]["name"])
+                if nameLength > nameColonWidth:
+                    nameColonWidth = nameLength
+            listfmt = "{name:{nameColWidth}} | {owner:36} | {villageuuid}"
 
-        for i in range(0, totalcount): 
-            print(listfmt.format(
-                name = request["villages"][i]["name"], 
-                owner = uuidtousername(request["villages"][i]["owner"]),
-                villageuuid = request["villages"][i]["uuid"],
-                nameColWidth = nameColonWidth
-            ))
+            print("{:^{}} | {:^36} | {:^36}".format("VILLAGE NAME", nameColonWidth, "VILLAGE OWNER", "VILLAGE UUID"))
+
+            for i in range(0, totalcount): 
+                print(listfmt.format(
+                    name = request["villages"][i]["name"], 
+                    owner = uuidtousername(request["villages"][i]["owner"]),
+                    villageuuid = request["villages"][i]["uuid"],
+                    nameColWidth = nameColonWidth
+                ))
 
         print("\nTotal village count: " + str(totalcount))
 
@@ -582,29 +590,34 @@ class RetroMC:
     @staticmethod
     def nationlist():
         request, status = getapi("https://api.retromc.org/api/v1/nation/getNationList")
-        nameColonWidth = 11
-        villageCountWidth = 15
-        for nation in request["nations"]:
-            if len(nation["name"]) > nameColonWidth:
-                nameColonWidth = len(nation["name"])
-            if len(str(nation["villages"])) > villageCountWidth:
-                villageCountWidth = len(str(nation["villages"]))
-        listfmt = "{name:{nameColonWidth}} | {owner:36} | {villages:{villageCountWidth}} | {nationuuid}"
-
         print("Displaying list of " + c.aqua + "all" + c.reset + " RetroMC nations.\n")
-        print("{:^{}} | {:^36} | {:^{}} | {:^36}".format("NATION NAME", nameColonWidth, "NATION OWNER", "TOTAL VILLAGES", villageCountWidth, "NATION UUID"))
 
         totalcount = len(request["nations"])
+        if confvalues["compactLists"] == True:
+            print("\nOutput format: Nation name | Nation owner | Total villages | Nation UUID\n")
+            for i in range(totalcount):
+                print(request["nations"][i]["name"] + "|" + uuidtousername(request["nations"][i]["owner"]) + " | " + str(request["nations"][i]["villages"]) + " | " + request["nations"][i]["uuid"])
+        else:
+            nameColonWidth = 11
+            villageCountWidth = 14
+            for nation in request["nations"]:
+                if len(nation["name"]) > nameColonWidth:
+                    nameColonWidth = len(nation["name"])
+                if len(str(nation["villages"])) > villageCountWidth:
+                    villageCountWidth = len(str(nation["villages"]))
+            listfmt = "{name:{nameColonWidth}} | {owner:36} | {villages:{villageCountWidth}} | {nationuuid}"
 
-        for i in range(0, totalcount): 
-            print(listfmt.format(
-                name = request["nations"][i]["name"], 
-                owner = uuidtousername(request["nations"][i]["owner"]),
-                villages = request["nations"][i]["villages"], 
-                nationuuid = request["nations"][i]["uuid"],
-                nameColonWidth = nameColonWidth,
-                villageCountWidth = villageCountWidth
-            ))
+            print("{:^{}} | {:^36} | {:^{}} | {:^36}".format("NATION NAME", nameColonWidth, "NATION OWNER", "TOTAL VILLAGES", villageCountWidth, "NATION UUID"))
+
+            for i in range(0, totalcount): 
+                print(listfmt.format(
+                    name = request["nations"][i]["name"], 
+                    owner = uuidtousername(request["nations"][i]["owner"]),
+                    villages = request["nations"][i]["villages"], 
+                    nationuuid = request["nations"][i]["uuid"],
+                    nameColonWidth = nameColonWidth,
+                    villageCountWidth = villageCountWidth
+                ))
 
         print("\nTotal nation count: " + str(totalcount))
 
@@ -701,51 +714,60 @@ class RetroMC:
     def countries():
         request, status = getapi("https://statistics.retromc.org/api/countries")
         countryCount = len(request["data"])
-        widths = {
-            "country": 7,
-            "players": 7,
-            "activePlayers": 6,
-            "playTime": 8,
-            "metersTraveled": 8,
-            "economy": 7,
-            "activeEconomy": 14,
-            "blocksPlaced": 6,
-            "blocksDestroyed": 6,
-            "creaturesKilled": 4,
-            "playersKilled": 5,
-            "playerDeaths": 6
-            }
-        #print(request["data"])
-        for country in request["data"]:
-            #print(country)
-            for stat in country:
-                if isinstance(country[stat], str):
-                    w = len(country[stat])
-                else:
-                    if country[stat] == round(country[stat]):
-                        w = len(str(country[stat]))
-                    else:
-                        w = len("{:.2f}".format(country[stat]))
-                if widths[stat] < w:
-                    widths[stat] = w
-                    #print(w)
-        #print(widths)
 
-        print("Displaying a list of all countries.\n")
-        print("{:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}}".format("#", len(str(countryCount)), "COUNTRY", widths["country"], "PLAYERS", widths["players"], "ACTIVE", widths["activePlayers"], "PLAYTIME", widths["playTime"], "DISTANCE", widths["metersTraveled"], "ECONOMY", widths["economy"], "ACTIVE ECONOMY", widths["activeEconomy"], "PLACED", widths["blocksPlaced"], "BROKEN", widths["blocksDestroyed"], "MOBS", widths["creaturesKilled"], "KILLS", widths["playersKilled"], "DEATHS", widths["playerDeaths"]))
-        for i in range(countryCount):
-            print("{:{}}".format(i+1, len(str(countryCount))), end="")
-            for stat in ("country", "players", "activePlayers", "playTime", "metersTraveled", "economy", "activeEconomy", "blocksPlaced", "blocksDestroyed", "creaturesKilled", "playersKilled", "playerDeaths"):
-                rawdata = request["data"][i][stat]
-                if isinstance(rawdata, str):
-                    data = rawdata
-                else:
-                    if rawdata == round(rawdata):
-                        data = str(rawdata)
+        if confvalues["compactLists"] == True:
+            print("\nOutput format:\n# | Country | Players | Active | Playtime | Distance | Economy | Active Economy | Placed | Broken | Mobs | Kills | Deaths\n")
+            for i in range(countryCount):
+                print(i+1, end="")
+                for stat in ("country", "players", "activePlayers", "playTime", "metersTraveled", "economy", "activeEconomy", "blocksPlaced", "blocksDestroyed", "creaturesKilled", "playersKilled", "playerDeaths"):
+                    print(" | " + str(request["data"][i][stat]), end="")
+                print()
+        else:
+            widths = {
+                "country": 7,
+                "players": 7,
+                "activePlayers": 6,
+                "playTime": 8,
+                "metersTraveled": 8,
+                "economy": 7,
+                "activeEconomy": 14,
+                "blocksPlaced": 6,
+                "blocksDestroyed": 6,
+                "creaturesKilled": 4,
+                "playersKilled": 5,
+                "playerDeaths": 6
+                }
+            #print(request["data"])
+            for country in request["data"]:
+                #print(country)
+                for stat in country:
+                    if isinstance(country[stat], str):
+                        w = len(country[stat])
                     else:
-                        data = "{:.2f}".format(rawdata)
-                print(" | {:{}}".format(data, widths[stat]), end="")
-            print()
+                        if country[stat] == round(country[stat]):
+                            w = len(str(country[stat]))
+                        else:
+                            w = len("{:.2f}".format(country[stat]))
+                    if widths[stat] < w:
+                        widths[stat] = w
+                        #print(w)
+            #print(widths)
+
+            print("Displaying a list of all countries.\n")
+            print("{:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}}".format("#", len(str(countryCount)), "COUNTRY", widths["country"], "PLAYERS", widths["players"], "ACTIVE", widths["activePlayers"], "PLAYTIME", widths["playTime"], "DISTANCE", widths["metersTraveled"], "ECONOMY", widths["economy"], "ACTIVE ECONOMY", widths["activeEconomy"], "PLACED", widths["blocksPlaced"], "BROKEN", widths["blocksDestroyed"], "MOBS", widths["creaturesKilled"], "KILLS", widths["playersKilled"], "DEATHS", widths["playerDeaths"]))
+            for i in range(countryCount):
+                print("{:{}}".format(i+1, len(str(countryCount))), end="")
+                for stat in ("country", "players", "activePlayers", "playTime", "metersTraveled", "economy", "activeEconomy", "blocksPlaced", "blocksDestroyed", "creaturesKilled", "playersKilled", "playerDeaths"):
+                    rawdata = request["data"][i][stat]
+                    if isinstance(rawdata, str):
+                        data = rawdata
+                    else:
+                        if rawdata == round(rawdata):
+                            data = str(rawdata)
+                        else:
+                            data = "{:.2f}".format(rawdata)
+                    print(" | {:{}}".format(data, widths[stat]), end="")
+                print()
         print("\nTotal country count: " + str(countryCount) + "\n")
 
         entertocontinue()
