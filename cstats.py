@@ -13,7 +13,6 @@ import configparser
 import threading
 from datetime import datetime
 import urllib3.exceptions
-import warnings
 
 version = "v0.11.0.1"
 
