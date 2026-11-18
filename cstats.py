@@ -14,16 +14,16 @@ import threading
 from datetime import datetime
 import urllib3.exceptions
 import shutil
+import subprocess
+from pathlib import Path
 
 version = "v0.11.0.1"
 
 def mkdir_p(newdir):
-    try: 
-        os.makedirs(newdir)
-    except OSError as err:
-        # reraise the error unless it's about an already existing directory 
-        if err.errno != errno.EEXIST or not os.path.isdir(newdir): 
-            raise
+    try:
+        Path(newdir).mkdir(parents=True)
+    except FileExistsError:
+        pass
 
 if platform.system() == "Windows":
     # make color codes show up on windows properly, this library is not required on other operating systems
@@ -1910,7 +1910,7 @@ def showconfigpath():
         choice = input("> ").lower()
         if choice == "1" or choice.startswith("open"):
             print("cstats return to the previous menu after you closed the file")
-            os.system(editor + " " + confpath + "config.ini")
+            subprocess.call([editor, str(Path(confpath) / "config.ini")])
             return
         else:
             return
