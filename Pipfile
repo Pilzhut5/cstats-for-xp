@@ -4,8 +4,8 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
-pyinstaller = "*"
-requests = "*"
+pyinstaller = ">=3.5"
+requests = ">=2.21.0"
 
 [dev-packages]
 

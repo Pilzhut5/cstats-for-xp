@@ -12,11 +12,10 @@ import time
 import configparser
 import threading
 from datetime import datetime
-from requests import JSONDecodeError
 import urllib3.exceptions
 import warnings
 
-version = "v0.10.0"
+version = "v0.11.0.0"
 
 def mkdir_p(newdir):
     try: 
@@ -28,9 +27,9 @@ def mkdir_p(newdir):
 
 if platform.system() == "Windows":
     # make color codes show up on windows properly, this library is not required on other operating systems
-    from colorama import just_fix_windows_console
+    from colorama import init
     import ctypes
-    just_fix_windows_console()
+    init()
 
     if os.getenv("APPDATA"):
         confpath = os.getenv("APPDATA") + "\\cstats\\"
@@ -62,6 +61,7 @@ class colors:
     aqua = "\033[96m"
     yellow = "\033[93m"
     white = "\033[39m"
+    purple = "\033[95m"
 
     # mc colors
     mc0 = "\033[30m"
@@ -174,7 +174,7 @@ def getapi(url, verify = True):
 
     try:
         return json.loads(json.dumps(request.json())), request.status_code
-    except JSONDecodeError:
+    except:
         return True, request.status_code
 
 def ccparser(s):
@@ -250,7 +250,8 @@ def fixusernamecase(username):
     return usernamefixed
 
 def entertocontinue(message = "\nPress " + c.aqua + "ENTER" + c.reset + " to return to previous menu.\n"):
-    input(message)
+    print(message, end="")
+    input()
 
 def removeweirda(strold):
     # remove Â from display names because the api puts them there for no reason
@@ -1321,7 +1322,7 @@ def asciilogo():
 """ + c.aqua + """| 88      """ + c.reset + """|  888888   | 88      /8888888  | 88   |  888888 
 """ + c.aqua + """| 88       """ + c.reset + """\\____  88  | 88 /88 /88__  88  | 88 /88\\____  88
 """ + c.aqua + """|  8888888 """ + c.reset + """/8888888/  |  8888/|  8888888  |  8888//8888888/
- """ + c.aqua + """\\_______/""" + c.reset + """|_______/    \\___/   \\_______/   \\___/ |_______/ 
+ """ + c.aqua + """\\_______/""" + c.reset + """|_______/    \\___/   \\_______/   \\___/ |_______/ for """ + c.purple + """XP""" + c.reset + """
 """)
 
 def welcometext():
@@ -1341,14 +1342,16 @@ def about():
     print("Unofficial command line based statistics program for RetroMC and BetaMC")
 
     print("\nCredits:")
-    print(c.aqua + "SvGaming" + c.reset + " - Project lead")
+    print(c.aqua + "Pilzhut5" + c.reset + " - cstats for XP project lead, contribution of Debian build scripts & .desktop file")
+    print(c.aqua + "SvGaming" + c.reset + " - upstream cstats roject lead")
     print(c.aqua + "Noggisoggi" + c.reset + " - Creator of player list script which cstats is based on")
     print(c.aqua + "JohnyMuffin" + c.reset + " - Creator of RetroMC and Legacy Tracker related APIs utilized by cstats")
     print(c.aqua + "zavdav" + c.reset + " - Tester, told me about the getUser API, gave ideas for improving the ping feature, creator of BetaMC APIs used by cstats")
     print(c.aqua + "Jaoheah" + c.reset + " - Switched the options around on the menu")
 
-    print("\nGitHub repository: " + c.aqua + "https://github.com/svgaming234/cstats" + c.reset)
-    print("Licensed under the MIT license. Read " + c.aqua + "https://github.com/svgaming234/cstats/blob/master/LICENSE" + c.reset + " for more info.")
+    print("\ncstats for XP GitHub repository: " + c.aqua + "https://github.com/pilzhut5/cstats-for-xp" + c.reset)
+    print("cstats GitHub repository: " + c.aqua + "https://github.com/svgaming234/cstats" + c.reset)
+    print("Licensed under the MIT license. Read " + c.aqua + "https://github.com/pilzhut5/cstats-for-xp/blob/main/LICENSE" + c.reset + " for more info.")
 
     entertocontinue()
     main()
@@ -1442,7 +1445,7 @@ def init():
 
     if confvalues["checkForUpdates"] == True:
         try:
-            request = requests.head("https://github.com/svgaming234/cstats/releases/latest", allow_redirects=True, timeout = 3)
+            request = requests.head("https://github.com/pilzhut5/cstats-for-xp/releases/latest", allow_redirects=True, timeout = 3)
             latestversion = request.url.split("/")[-1]
 
             if version != latestversion:
@@ -1491,7 +1494,7 @@ def main():
             print(c.aqua + "9) " + c.reset + "about")
             print(c.aqua + "0) " + c.reset + "exit")
 
-            print("\nThis program is still a work in progress, report issues to SvGaming")
+            print("\nThis program is still a work in progress, report issues to Pilzhut5")
 
             choose = input("> ").lower()
 
