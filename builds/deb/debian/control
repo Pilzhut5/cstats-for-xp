@@ -1,18 +1,18 @@
 Source: cstats
-Maintainer: svgaming234 <your@email.tld>
+Maintainer: Pilzhut5 <pilzhut5@gmail.com>
 Section: utils
 Priority: optional
-Build-Depends: debhelper-compat (=13)
+Build-Depends: debhelper (>=9)
 Standards-Version: 4.7.2.0
-Homepage: https://github.com/svgaming234/cstats
+Homepage: https://github.com/pilzhut5/cstats-for-xp
 
 Package: cstats
 Section: utils
 Priority: optional
 Architecture: all
 Description: Unofficial command line based statistics program for RetroMC and BetaMC
-Depends: python3 (>= 3.8), python3-requests
+Depends: python3 (>= 3.4), python3-requests
 Provides: cstats
 Replaces: cstats
 Conflicts: cstats
-Homepage: https://github.com/svgaming234/cstats
+Homepage: https://github.com/pilzhut5/cstats-for-xp

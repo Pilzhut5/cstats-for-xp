@@ -1,7 +1,7 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: cstats
-Source: https://github.com/svgaming234/cstats
+Upstream-Name: cstats-for-xp
+Source: https://github.com/pilzhut5/cstats-for-xp
 
 Files: *
-Copyright: 2024-2026 svgaming234, Noggisoggi, JohnyMuffin
+Copyright: 2024-2026 Pilzhut5, svgaming234, Noggisoggi, JohnyMuffin
 License: MIT
