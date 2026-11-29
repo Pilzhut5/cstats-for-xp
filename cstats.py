@@ -933,7 +933,7 @@ class RetroMC:
             print(c.aqua + "10) " + c.reset + "contries")
             print(c.aqua + "0) " + c.reset + "exit")
 
-            print("\nThis program is still a work in progress, report issues to SvGaming")
+            print("\nThis program is still a work in progress, report issues to Pilzhut5")
 
             choose = input("> ").lower()
 
@@ -1182,7 +1182,7 @@ class BetaMC:
             print(c.aqua + "3) " + c.reset + "leaderboard")
             print(c.aqua + "0) " + c.reset + "exit")
 
-            print("\nThis program is still a work in progress, report issues to SvGaming")
+            print("\nThis program is still a work in progress, report issues to Pilzhut5")
 
             choose = input("> ").lower()
 
