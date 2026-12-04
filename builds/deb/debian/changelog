@@ -1,3 +1,23 @@
+cstats (0.12.0.0) stable; urgency=medium
+
+  * Implement RetroMC country stats API (by Pilzhut5)
+  * Add better table-like formatting to multiple lists (villagelist, nationlist, nationdetails, countries) (by Pilzhut5)
+  * This can be disabled by toggling the compactLists config option to True
+  * Add charts to nationdetails village activity payouts and leaderboards (by Pilzhut5)
+  * This can be disabled by toggling the showCharts config option to False
+  * Add visual world location maps for villages and online player locations (by Pilzhut5)
+  * This can be disabled by toggling the showLocationMaps config option to False
+  * Implement manually triggered UUID-username cache updater (by Pilzhut5)
+  * Fix RetroMC playerstats crashing for users with no spleef stats and/or no player kills (by Pilzhut5)
+  * Allow opening config file automatically in options > showConfigPath (by Pilzhut5)
+  * Display estimated GeoIP country in RetroMC playerstats as this info is now provided by the RetroMC API
+  * Add displayColors toggle in config file
+  * Remove RetroMC money leaderboard option as the RetroMC API no longer seems to provide it (by Pilzhut5)
+  * [XP] Moved SvGaming up in the credits
+  * [XP] Changed "report issues to SvGaming" to "report issues to Pilzhut5", because this is a fork
+
+ -- Pilzhut5 <pilzhut5@gmail.com>  Fri, 04 Nov 2026 23:48:00 +0100
+
 cstats (0.11.0.1) stable; urgency=medium
 
   * [XP] fixed the update check
