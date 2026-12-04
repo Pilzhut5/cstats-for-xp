@@ -17,7 +17,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-version = "v0.11.0.1"
+version = "v0.12.0.0"
 
 def mkdir_p(newdir):
     try:
