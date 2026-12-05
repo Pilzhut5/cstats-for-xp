@@ -1845,7 +1845,7 @@ def about():
     print(c.aqua + "Pilzhut5" + c.reset + " - cstats for XP project lead, contribution of .deb build scripts, .desktop file, charts, location map, RetroMC countries and other stuff")
     print(c.aqua + "Noggisoggi" + c.reset + " - Creator of player list script which cstats is based on")
     print(c.aqua + "JohnyMuffin" + c.reset + " - Creator of RetroMC and Legacy Tracker related APIs utilized by cstats")
-    print(c.aqua + "zavdav" + c.reset + " - Tester, told me about the getUser API, gave ideas for improving the ping feature, creator of BetaMC APIs used by cstats")
+    print(c.aqua + "zavdav" + c.reset + " - Tester, told SvGaming about the getUser API, gave ideas for improving the ping feature, creator of BetaMC APIs used by cstats")
     print(c.aqua + "Jaoheah" + c.reset + " - Switched the options around on the menu")
 
     print("\ncstats for XP GitHub repository: " + c.aqua + "https://github.com/pilzhut5/cstats-for-xp" + c.reset)
