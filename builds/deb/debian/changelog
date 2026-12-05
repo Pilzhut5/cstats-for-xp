@@ -1,3 +1,10 @@
+cstats (0.12.1.0) stable; urgency=medium
+
+  * Fix crash when using the showConfigPath option on Linux and other Unix-like systems without the xdg-open command
+  * Fix various crashes with RMC playerstats caused by missing API data
+
+ -- Pilzhut5 <pilzhut5@gmail.com>  Sat, 05 Nov 2026 13:20:00 +0100
+
 cstats (0.12.0.0) stable; urgency=medium
 
   * Implement RetroMC country stats API (by Pilzhut5)
