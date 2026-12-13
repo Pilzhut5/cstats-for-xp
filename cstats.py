@@ -148,6 +148,8 @@ def generateconfig(confoption):
         conf["general"]["eightColorMode"] = "False"
     elif confoption == "cliConfigEditing":
         conf["general"]["cliConfigEditing"] = "False"
+    elif confoption == "countryFlags":
+        conf["general"]["countryFlags"] = "False"
 
     confini = open(confpath + "config.ini", "w")
     conf.write(confini)
@@ -167,6 +169,7 @@ def generateallconfigs():
     generateconfig("displayColors")
     generateconfig("eightColorMode")
     generateconfig("cliConfigEditing")
+    generateconfig("countryFlags")
 
 def readconfig(confcategory, confoption):
     global confvalues
@@ -215,6 +218,7 @@ def readallconfigs():
     readconfig("general", "displayColors")
     readconfig("general", "eightColorMode")
     readconfig("general", "cliConfigEditing")
+    readconfig("general", "countryFlags")
 
 def getapi(url, verify = True):
     request = requests.get(url, verify = verify)
@@ -391,6 +395,12 @@ def camelCaseToNormal(TheString):
         else:
             output += char
     return output
+
+def getCountryFlag(code):
+    indicatorList = []
+    for char in code:
+        indicatorList.append(chr(127397+ord(char)))
+    return "".join(indicatorList)
 
 def getTerminalWidth():
     if platform.system() == "Windows":
@@ -861,7 +871,10 @@ class RetroMC:
             for i in range(countryCount):
                 print(i+1, end="")
                 for stat in ("country", "players", "activePlayers", "playTime", "metersTraveled", "economy", "activeEconomy", "blocksPlaced", "blocksDestroyed", "creaturesKilled", "playersKilled", "playerDeaths"):
-                    print(" | " + str(request["data"][i][stat]), end="")
+                    if stat == "country" and confvalues["countryFlags"]:
+                        print(" | " + getCountryFlag(request["data"][i][stat]) + request["data"][i][stat], end="")
+                    else:
+                        print(" | " + str(request["data"][i][stat]), end="")
                 print()
         else:
             print("{:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}} | {:^{}}".format("#", len(str(countryCount)), "COUNTRY", widths["country"], "PLAYERS", widths["players"], "ACTIVE", widths["activePlayers"], "PLAYTIME", widths["playTime"], "DISTANCE", widths["metersTraveled"], "ECONOMY", widths["economy"], "ACTIVE ECONOMY", widths["activeEconomy"], "PLACED", widths["blocksPlaced"], "BROKEN", widths["blocksDestroyed"], "MOBS", widths["creaturesKilled"], "KILLS", widths["playersKilled"], "DEATHS", widths["playerDeaths"]))
@@ -876,7 +889,10 @@ class RetroMC:
                             data = str(rawdata)
                         else:
                             data = "{:.2f}".format(rawdata)
-                    print(" | {:{}}".format(data, widths[stat]), end="")
+                    if stat == "country" and confvalues["countryFlags"]:
+                        print(" | {}{:{}}".format(getCountryFlag(data), data, widths[stat]), end="")
+                    else:
+                        print(" | {:{}}".format(data, widths[stat]), end="")
                 print()
         print("\nTotal country count: " + str(countryCount) + "\n")
 
@@ -955,8 +971,15 @@ class RetroMC:
         print("Balance: $" + str(round(printifexistsinlist(request5, "money"), 2)))
 
         print("\nOnline: " + str(request["online"]))
-        
-        print("GeoIP country code (can be inaccurate): " + str(printifexistsinlist(request5, "country", "Missing data :(")))
+
+        if confvalues["countryFlags"]:
+            print("GeoIP country code (can be inaccurate): ", end="")
+            try:
+                print(getCountryFlag(request5["country"]) + request5["country"])
+            except:
+                print("Missing data :(")
+        else:
+            print("GeoIP country code (can be inaccurate): " + str(printifexistsinlist(request5, "country", "Missing data :(")))
 
         print("\nPlaytime: " + str(round(request5["playTime"] / 60 / 60, 2)) + " hours")
         print("First join: " + unixtimetotime(request5["firstJoin"]))
