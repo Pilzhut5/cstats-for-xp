@@ -10,7 +10,12 @@ Package: cstats
 Section: utils
 Priority: optional
 Architecture: all
-Description: Unofficial command line based statistics program for RetroMC and BetaMC
+Description: Unofficial CLI statistics program for RetroMC and BetaMC (XP port)
+ An unofficial cli tool for viewing various statistics for the RetroMC and
+ BetaMC Minecraft servers. This shows statistics like villages, player stats,
+ leaderboards, chat and more, using the servers' official and unofficial APIs.
+ This is the Windows XP port, also compatible with older Debian/Ubuntu systems.
+ Please don't report bugs to upstream cstats.
 Depends: python3 (>= 3.4), python3-requests
 Provides: cstats
 Replaces: cstats
