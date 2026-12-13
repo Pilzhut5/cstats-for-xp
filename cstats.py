@@ -152,6 +152,8 @@ def generateconfig(confoption):
         conf["general"]["countryFlags"] = "False"
     elif confoption == "nationlistTreeMode":
         conf["general"]["nationlistTreeMode"] = "False"
+    elif confoption == "showPlayersInNationTree":
+        conf["general"]["showPlayersInNationTree"] = "False"
 
     confini = open(confpath + "config.ini", "w")
     conf.write(confini)
@@ -173,6 +175,7 @@ def generateallconfigs():
     generateconfig("cliConfigEditing")
     generateconfig("countryFlags")
     generateconfig("nationlistTreeMode")
+    generateconfig("showPlayersInNationTree")
 
 def readconfig(confcategory, confoption):
     global confvalues
@@ -223,6 +226,7 @@ def readallconfigs():
     readconfig("general", "cliConfigEditing")
     readconfig("general", "countryFlags")
     readconfig("general", "nationlistTreeMode")
+    readconfig("general", "showPlayersInNationTree")
 
 def getapi(url, verify = True):
     request = requests.get(url, verify = verify)
@@ -699,8 +703,35 @@ class RetroMC:
                     for village in request2["villages"]:
                         if village == request2["villages"][-1:][0]:
                             print(f+"   \u2514\u2500\u2500 "+village["name"])
+                            fi = " "
                         else:
                             print(f+"   \u251c\u2500\u2500 "+village["name"])
+                            fi = "\u2502"
+                        if confvalues["showPlayersInNationTree"]:
+                            request3, status3 = getapi("https://api.retromc.org/api/v1/village/getVillage?uuid=" + village["uuid"])
+                            owner = request3["owner"]
+                            assistants = []
+                            members = []
+                            for assistant in request3["assistants"]:
+                                if assistant != owner:
+                                    assistants.append(assistant)
+                            for member in request3["members"]:
+                                if member not in assistants and member != owner:
+                                    members.append(member)
+                            if len(assistants) == 0 and len(members) == 0:
+                                print(f+"   {}   \u2514\u2500\u2500 ".format(fi) + uuidtousername(owner))
+                            else:
+                                print(f+"   {}   \u251c\u2500\u2500 ".format(fi) + uuidtousername(owner))
+                            for assistant in assistants:
+                                if assistant == assistants[-1:][0] and len(members) == 0:
+                                    print(f+"   {}   \u2514\u2500\u2500 ".format(fi) + uuidtousername(assistant))
+                                else:
+                                    print(f+"   {}   \u251c\u2500\u2500 ".format(fi) + uuidtousername(assistant))
+                            for member in members:
+                                if member == members[-1:][0]:
+                                    print(f+"   {}   \u2514\u2500\u2500 ".format(fi) + uuidtousername(member))
+                                else:
+                                    print(f+"   {}   \u251c\u2500\u2500 ".format(fi) + uuidtousername(member))
         else:
             print("Displaying list of " + c.aqua + "all" + c.reset + " RetroMC nations.\n")
             nameColonWidth = 11
