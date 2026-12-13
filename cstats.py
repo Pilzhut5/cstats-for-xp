@@ -1479,7 +1479,7 @@ class RetroMC:
         # Chart
         chartWidth = getTerminalWidth()
         OverallSpace = chartWidth-(len(str(maxMoneyForChart))+7)
-        printableWeekAmount = OverallSpace // 10
+        printableWeekAmount = (OverallSpace+5)//10
         weeksToPrint = sortedWeeks[1:]
         while len(weeksToPrint) > printableWeekAmount:
             weeksToPrint.pop()
