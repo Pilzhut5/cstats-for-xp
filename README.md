@@ -1,5 +1,14 @@
 # cstats for XP
-
+```ansi
+                      /88                 /88
+                      | 88                | 88
+  [38;2;91;206;250m/8888888[0m  /8888888 /888888    /888888  /888888   /8888888
+ [38;2;91;206;250m/88_____/[0m /88_____/|_  88_/   |____  88|_  88_/  /88_____/
+[38;2;91;206;250m| 88[0m      |  888888   | 88      /8888888  | 88   |  888888
+[38;2;91;206;250m| 88[0m       \____  88  | 88 /88 /88__  88  | 88 /88\____  88
+[38;2;91;206;250m|  8888888[0m /8888888/  |  8888/|  8888888  |  8888//8888888/
+ [38;2;91;206;250m\_______/[0m|_______/    \___/   \_______/   \___/ |_______/ for [7;35mXP[0m
+```
 This is a fork of [cstats](https://github.com/svgaming234/cstats), an unofficial command line based statistics program for RetroMC and BetaMC. This fork aims to extend compatibility to Python 3.4, Windows XP and possibly other legacy operating systems in the future.
 
 To run cstats on newer operating systems, check out [cstats](https://github.com/svgaming234/cstats) itself, which is usually more up to date and better supported.
