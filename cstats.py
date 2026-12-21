@@ -706,11 +706,11 @@ class RetroMC:
                 answer = input()
                 if answer != "":
                     print("\nSearch results:\n")
-                    itemsToPrint = []
+                    itemsToPrint = set() # a bit jank syntax, but works, only alternative I see would be: iTP={0}; iTP.clear()
                     for key in searchIndex.keys():
-                        for element in searchIndex[key]:
+                        for index, element in enumerate(searchIndex[key]):
                             if answer in element:
-                                itemsToPrint.append(searchIndex[key].index(element))
+                                itemsToPrint.add(index)
                     if len(itemsToPrint) < 1:
                         print("No search results")
                     else:
