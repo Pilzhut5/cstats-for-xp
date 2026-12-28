@@ -26,10 +26,10 @@ then
     cp ../../cstats.desktop temp/cstats.desktop
 
     chmod +x debian/rules temp/cstats
-    dpkg-buildpackage --no-sign --build=binary || true
+    dpkg-buildpackage -A -uc -us || true
     chmod -x debian/rules
 
-    rm -rv temp/ debian/cstats/ debian/files debian/cstats.substvars debian/debhelper-build-stamp debian/.debhelper/
+    rm -rv temp/ debian/cstats/ debian/files debian/cstats.substvars debian/debhelper-build-stamp debian/.debhelper/ debian/cstats.debhelper.log
     echo
     echo "DONE! take a look at the package in ../"
 else
