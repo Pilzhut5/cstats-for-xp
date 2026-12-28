@@ -58,7 +58,7 @@ class colors:
     def __init__(self):
         # cstats color scheme colors
         self.reset = "\033[0m"
-        if confvalues["eightColorMode"]:
+        if confvalues["general"]["eightColorMode"]:
             self.red = "\033[31m"
             self.aqua = "\033[36m"
             self.yellow = "\033[33m"
@@ -80,7 +80,7 @@ class colors:
         self.mc6 = "\033[33m"
         self.mc7 = "\033[37m"
 
-        if confvalues["eightColorMode"]:
+        if confvalues["general"]["eightColorMode"]:
             self.mc8 = "\033[37m"
             self.mc9 = "\033[34m"
             self.mca = "\033[32m"
@@ -109,8 +109,6 @@ def generatefilestructure():
     cache.close()
 
 # nested tuples, config section, name of config value, data type, default value
-# TODO maybe separate the config into different sections instead of putting everything in general
-# everything except the actual confvalues dictionary should support it now
 confvaluestodefine =  (
     ("general", "checkForUpdates", bool, True),
     ("general", "changeWindowTitle", bool, True),
@@ -166,10 +164,17 @@ def generateallconfigs():
 def readconfig(section, name, datatype, value):
     global confvalues
 
+    # define dictionary if not already defined
     try:
         confvalues
     except NameError:
         confvalues = {}
+
+    # define currently selected section as nested dictionary if not already defined (we love jank code)
+    try:
+        confvalues[section]
+    except KeyError:
+        confvalues[section] = {}
 
     conf = configparser.ConfigParser()
     conf.optionxform = str
@@ -178,14 +183,14 @@ def readconfig(section, name, datatype, value):
 
     try:
         if datatype is bool:
-            confvalues[name] = conf.getboolean(section, name)
+            confvalues[section][name] = conf.getboolean(section, name)
         elif datatype is int:
-            confvalues[name] = conf.getint(section, name)
+            confvalues[section][name] = conf.getint(section, name)
         elif datatype is float:
-            confvalues[name] = conf.getfloat(section, name)
+            confvalues[section][name] = conf.getfloat(section, name)
         elif datatype is str:
             # there is no function to explicitly get a string since the other functions automatically convert the string to other data types
-            confvalues[name] = conf.get(section, name)
+            confvalues[section][name] = conf.get(section, name)
         else:
             raise ValueError("Invalid data type for config value " + name + " defined inside source code! This is not a configuration file issue.")
     except (configparser.NoOptionError, configparser.NoSectionError):
@@ -213,7 +218,7 @@ def ccparser(s):
     # this is very jank feeling but it works i guess
     s = s.replace("&", "§")
     
-    if confvalues["highlightBlackColorCodes"] == True:
+    if confvalues["general"]["highlightBlackColorCodes"] == True:
         s = s.replace("§0", c.mc0highlight)
     else:
         s = s.replace("§0", c.mc0)
@@ -588,7 +593,7 @@ class RetroMC:
     def chatthread(stopevent):
         printedMessages = []
         print("Displaying recently sent messages. (does " + c.aqua + "NOT" + c.reset + " display Discord messages)\n")
-        if confvalues["enableChatAutoRefresh"]:
+        if confvalues["general"]["enableChatAutoRefresh"]:
             print("Press " + c.aqua + "ENTER" + c.reset + " to return to the RetroMC menu.\n")
         while True:
             request, status = getapi("https://api.retromc.org/api/v1/server/chat")
@@ -622,7 +627,7 @@ class RetroMC:
                 if msg not in printedMessages:
                     printedMessages.pop(0)
 
-            if confvalues["enableChatAutoRefresh"]:
+            if confvalues["general"]["enableChatAutoRefresh"]:
                 time.sleep(2)
                 if stopevent.is_set():
                     break
@@ -651,7 +656,7 @@ class RetroMC:
             "owner": [],
             "uuid": []
             }
-        if confvalues["quickTopSearch"]:
+        if confvalues["general"]["quickTopSearch"]:
             search = input("Quick village search: ")
             if search in ("0", "exit"):
                 rmc.menu()
@@ -675,11 +680,11 @@ class RetroMC:
             if nameLength > nameColonWidth:
                 nameColonWidth = nameLength
         overallWidth = nameColonWidth + 78
-        if confvalues["compactLists"] or confvalues["dynamicListFormatFallback"] and overallWidth > getTerminalWidth():
+        if confvalues["general"]["compactLists"] or confvalues["general"]["dynamicListFormatFallback"] and overallWidth > getTerminalWidth():
             print("\nOutput format:\nVillage name | Village owner | Village UUID\n")
             for i in range(totalcount):
                 print(request["villages"][i]["name"] + " | " + uuidtousername(request["villages"][i]["owner"]) + "|" + request["villages"][i]["uuid"])
-                if confvalues["quickTopSearch"] == False:
+                if confvalues["general"]["quickTopSearch"] == False:
                     searchIndex["names"].append(request["villages"][i]["name"])
                     searchIndex["ownerName"].append(uuidtousername(request["villages"][i]["owner"]))
                     searchIndex["ownerUuid"].append(request["villages"][i]["owner"])
@@ -690,7 +695,7 @@ class RetroMC:
             print("{:^{}} | {:^36} | {:^36}".format("VILLAGE NAME", nameColonWidth, "VILLAGE OWNER", "VILLAGE UUID"))
 
             for i in range(len(villagesToPrint["name"])):
-                if confvalues["quickTopSearch"] == False:
+                if confvalues["general"]["quickTopSearch"] == False:
                     searchIndex["names"].append(request["villages"][i]["name"])
                     searchIndex["ownerName"].append(uuidtousername(request["villages"][i]["owner"]))
                     searchIndex["ownerUuid"].append(request["villages"][i]["owner"])
@@ -704,7 +709,7 @@ class RetroMC:
 
         print("\nTotal village count: " + str(totalcount))
 
-        if confvalues["quickTopSearch"]:
+        if confvalues["general"]["quickTopSearch"]:
             entertocontinue()
         else:
             answer = None
@@ -721,7 +726,7 @@ class RetroMC:
                     if len(itemsToPrint) < 1:
                         print("No search results")
                     else:
-                        if confvalues["compactLists"] or confvalues["dynamicListFormatFallback"] and overallWidth > getTerminalWidth():
+                        if confvalues["general"]["compactLists"] or confvalues["general"]["dynamicListFormatFallback"] and overallWidth > getTerminalWidth():
                             print("\nOutput format:\nVillage name | Village owner | Village UUID\n")
                             listfmt = "{name} | {owner} | {villageuuid}"
                         else:
@@ -764,7 +769,7 @@ class RetroMC:
         print("Owner: " + uuidtousername(request2["owner"]))
         print("Location: X:" + str(request2["spawn"]["x"]) + ", Y:" + str(request2["spawn"]["y"]) + ", Z:" + str(request2["spawn"]["z"]) + " in world " + request2["spawn"]["world"])
 
-        if confvalues["showLocationMaps"] == True:
+        if confvalues["general"]["showLocationMaps"] == True:
             rmc.locationMap(str(request2["name"]), request2["spawn"]["x"], request2["spawn"]["y"], request2["spawn"]["z"], request2["spawn"]["world"])
             print()
         if request2["creationTime"] != 1640995200:
@@ -813,7 +818,7 @@ class RetroMC:
     def nationlist():
         request, status = getapi("https://api.retromc.org/api/v1/nation/getNationList")
         totalcount = len(request["nations"])
-        if confvalues["nationlistTreeMode"]:
+        if confvalues["general"]["nationlistTreeMode"]:
             print("Displaying tree of " + c.aqua + "all" + c.reset + " RetroMC nations.\n\n.")
             for nation in request["nations"]:
                 request2, status2 = getapi("https://api.retromc.org/api/v1/nation/getNation?uuid=" + nation["uuid"])
@@ -831,7 +836,7 @@ class RetroMC:
                         else:
                             print(f+"   \u251c\u2500\u2500 "+village["name"])
                             fi = "\u2502"
-                        if confvalues["showPlayersInNationTree"]:
+                        if confvalues["general"]["showPlayersInNationTree"]:
                             request3, status3 = getapi("https://api.retromc.org/api/v1/village/getVillage?uuid=" + village["uuid"])
                             owner = request3["owner"]
                             assistants = []
@@ -866,7 +871,7 @@ class RetroMC:
                 if len(str(nation["villages"])) > villageCountWidth:
                     villageCountWidth = len(str(nation["villages"]))
             overallWidth = nameColonWidth + villageCountWidth + 81
-            if confvalues["compactLists"] or confvalues["dynamicListFormatFallback"] and overallWidth > getTerminalWidth():
+            if confvalues["general"]["compactLists"] or confvalues["general"]["dynamicListFormatFallback"] and overallWidth > getTerminalWidth():
                 print("\nOutput format: Nation name | Nation owner | Total villages | Nation UUID\n")
                 for i in range(totalcount):
                     print(request["nations"][i]["name"] + " | " + uuidtousername(request["nations"][i]["owner"]) + " | " + str(request["nations"][i]["villages"]) + " | " + request["nations"][i]["uuid"])
@@ -935,7 +940,7 @@ class RetroMC:
                 if len(sortedvillages[village]["name"]) > maxNameLength:
                     maxNameLength = len(sortedvillages[village]["name"])
             overallWidth = maxNameLength + maxActivityLength + 42
-            if confvalues["compactLists"] or confvalues["dynamicListFormatFallback"] and overallWidth > getTerminalWidth():
+            if confvalues["general"]["compactLists"] or confvalues["general"]["dynamicListFormatFallback"] and overallWidth > getTerminalWidth():
                 print("\nOutput format: \nVillage name | Activity score this week (sorted by it) | Village UUID\n")
                 listfmt = "{villagename} | {activitythisweek} | {villageuuid}"
             else:
@@ -987,7 +992,7 @@ class RetroMC:
                     maxPayoutLength = len(weekpayout)
             overallWidth = maxScoreLength+maxPayoutLength+15
 
-            if confvalues["compactLists"] or confvalues["dynamicListFormatFallback"] and overallWidth > getTerminalWidth():
+            if confvalues["general"]["compactLists"] or confvalues["general"]["dynamicListFormatFallback"] and overallWidth > getTerminalWidth():
                 print("Output format:\nActivity week | Activity score | Activity payout\n")
                 listfmt = "{week} | {score} | ${payout}"
             else:
@@ -1007,7 +1012,7 @@ class RetroMC:
                     maxScoreLength = maxScoreLength,
                     maxPayoutLength = maxPayoutLength
                     ))
-            if confvalues["showCharts"] == True:
+            if confvalues["general"]["showCharts"] == True:
                 print("\nPayout chart:")
                 rmc.showActivityPayoutChart(name, activity["weeks"], payments["weeks"], sortedweeks)
         else:
@@ -1088,12 +1093,12 @@ class RetroMC:
                 if widths[stat] < w:
                     widths[stat] = w
         overallWidth = sum(widths.values()) + len(str(countryCount)) + len(widths)*3
-        if confvalues["compactLists"] or confvalues["dynamicListFormatFallback"] and overallWidth > getTerminalWidth():
+        if confvalues["general"]["compactLists"] or confvalues["general"]["dynamicListFormatFallback"] and overallWidth > getTerminalWidth():
             print("\nOutput format:\n# | Country | Players | Active | Playtime | Distance | Economy | Active Economy | Placed | Broken | Mobs | Kills | Deaths\n")
             for i in range(countryCount):
                 print(i+1, end="")
                 for stat in ("country", "players", "activePlayers", "playTime", "metersTraveled", "economy", "activeEconomy", "blocksPlaced", "blocksDestroyed", "creaturesKilled", "playersKilled", "playerDeaths"):
-                    if stat == "country" and confvalues["countryFlags"]:
+                    if stat == "country" and confvalues["general"]["countryFlags"]:
                         print(" | " + getCountryFlag(request["data"][i][stat]) + request["data"][i][stat], end="")
                     else:
                         print(" | " + str(request["data"][i][stat]), end="")
@@ -1194,7 +1199,7 @@ class RetroMC:
 
         print("\nOnline: " + str(request["online"]))
 
-        if confvalues["countryFlags"]:
+        if confvalues["general"]["countryFlags"]:
             print("GeoIP country code (can be inaccurate): ", end="")
             try:
                 print(getCountryFlag(request5["country"]) + request5["country"])
@@ -1236,7 +1241,7 @@ class RetroMC:
                 z = str(request["z"])
 
                 print("Coordinates: X: " + x + ", Y: " + y + ", Z: " + z)
-                if confvalues["showLocationMaps"] == True:
+                if confvalues["general"]["showLocationMaps"] == True:
                     rmc.locationMap(playerusernamefixed, int(x), int(y), int(z))
         except:
             print("Coordinates: Player is offline")
@@ -1384,7 +1389,7 @@ class RetroMC:
                 print(str(i + 1) + ". " + request["entries"][i]["username"] + " = "  + dataprefix + str(request["entries"][i]["value"]) + datasuffix)
 
         # the chart
-        if confvalues["showCharts"] == True:
+        if confvalues["general"]["showCharts"] == True:
             chartWidth = getTerminalWidth()
             maxUsernameLength = 0
             maxValue = request["entries"][0]["value"]
@@ -2130,14 +2135,14 @@ def legacytracker():
     initthread.start()
     initthread.join()
 
-    if confvalues["enableLegacyTrackerAutoRefresh"] == True:
+    if confvalues["general"]["enableLegacyTrackerAutoRefresh"] == True:
         loopthread = threading.Thread(target=ltthread, args=(stopevent,False,))
         loopthread.start()
 
     input()
     stopevent.set()
 
-    if confvalues["enableLegacyTrackerAutoRefresh"] == True:
+    if confvalues["general"]["enableLegacyTrackerAutoRefresh"] == True:
         loopthread.join()
     
     main()
@@ -2232,9 +2237,9 @@ def showconfigpath():
     print("You will be returned to the previous menu if you choose to open the file in a text editor automatically.\n")
     
     cmdline = None
-    if confvalues["cliConfigEditing"]:
-        if confvalues["cliEditor"] != "None":
-            cmdline = confvalues["cliEditor"].split()
+    if confvalues["general"]["cliConfigEditing"]:
+        if confvalues["general"]["cliEditor"] != "None":
+            cmdline = confvalues["general"]["cliEditor"].split()
         else:
             if platform.system() == "Windows":
                 if shutil.which("edit"):
@@ -2264,8 +2269,8 @@ def showconfigpath():
                 if cmdline == None and shutil.which("xdg-open"):
                     cmdline = ["xdg-open"]
     else:
-        if confvalues["guiEditor"] != "None":
-            cmdline = confvalues["guiEditor"].split()
+        if confvalues["general"]["guiEditor"] != "None":
+            cmdline = confvalues["general"]["guiEditor"].split()
         else:
             if platform.system() == "Windows":
                 if shutil.which("notepad"):
@@ -2284,7 +2289,7 @@ def showconfigpath():
 
         if choice == "1" or choice.startswith("open"):
             cmdline.append(str(Path(confpath) / "config.ini"))
-            if confvalues["cliConfigEditing"]:
+            if confvalues["general"]["cliConfigEditing"]:
                 subprocess.call(cmdline)
             else:
                 subprocess.Popen(cmdline, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -2342,20 +2347,20 @@ def init():
     readallconfigs()
     c = colors()
 
-    if confvalues["changeWindowTitle"] == True:
+    if confvalues["general"]["changeWindowTitle"] == True:
         setwindowtitle("cstats " + version)
     
     global latestversionstr
     latestversionstr = ""
 
-    if confvalues["displayColors"] == False:
+    if confvalues["general"]["displayColors"] == False:
         # slightly janky way to blank out all color codes
         c.reset = c.red = c.aqua = c.yellow = c.white = c.purple = ""
 
         # mc colors
         c.mc0highlight = c.mc0 = c.mc1 = c.mc2 = c.mc3 = c.mc4 = c.mc5 = c.mc6 = c.mc7 = c.mc8 = c.mc9 = c.mca = c.mcb = c.mcc = c.mcd = c.mce = c.mcf = ""
 
-    if confvalues["checkForUpdates"] == True:
+    if confvalues["general"]["checkForUpdates"] == True:
         try:
             request = requests.head("https://github.com/pilzhut5/cstats-for-xp/releases/latest", allow_redirects=True, timeout = 3)
             latestversion = request.url.split("/")[-1]
@@ -2386,8 +2391,8 @@ def main():
         if len(sys.argv) > 1 and argused == False:
             choose = sys.argv[1]
             argused = True
-        elif confvalues["defaultSubMenu"].lower() != "none" and argused == False and confargused == False:
-            choose = confvalues["defaultSubMenu"]
+        elif confvalues["general"]["defaultSubMenu"].lower() != "none" and argused == False and confargused == False:
+            choose = confvalues["general"]["defaultSubMenu"]
             confargused = True
         elif argused == True:
             sys.exit(0)
@@ -2429,7 +2434,7 @@ def main():
             cls()
             about()
         elif choose == "0" or choose == "exit":
-            if confvalues["changeWindowTitle"] == True:
+            if confvalues["general"]["changeWindowTitle"] == True:
                 setwindowtitle("")
             sys.exit(0)
         else:
