@@ -1117,7 +1117,7 @@ class RetroMC:
                             data = str(rawdata)
                         else:
                             data = "{:.2f}".format(rawdata)
-                    if stat == "country" and confvalues["countryFlags"]:
+                    if stat == "country" and confvalues["general"]["countryFlags"]:
                         print(" | {}{:{}}".format(getCountryFlag(data), data, widths[stat]), end="")
                     else:
                         print(" | {:{}}".format(data, widths[stat]), end="")
