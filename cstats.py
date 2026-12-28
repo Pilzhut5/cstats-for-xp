@@ -241,7 +241,7 @@ def unixtimetotime(unixtime):
     return datetime.fromtimestamp(unixtime).strftime("%Y-%m-%d %H:%M:%S")
 
 def uuidtousername(uuid):
-    mojangapiurl = "https://sessionserver.mojang.com/session/minecraft/profile/" + uuid
+    mojangapiurl = "https://api.minecraftservices.com/minecraft/profile/lookup/" + uuid
 
     cache = open(confpath + "uuidusernamecache", "r+")
     content = cache.readlines()
@@ -269,7 +269,7 @@ def uuidtousername(uuid):
     return username
 
 def usernametouuid(username):
-    mojangapiurl = "https://api.mojang.com/users/profiles/minecraft/" + username
+    mojangapiurl = "https://api.mojang.com/minecraft/profile/lookup/name/" + username
 
     request, status = getapi(mojangapiurl)
     
@@ -279,7 +279,7 @@ def usernametouuid(username):
     return uuidwithdashes
 
 def fixusernamecase(username):
-    mojangapiurl = "https://api.mojang.com/users/profiles/minecraft/" + username
+    mojangapiurl = "https://api.mojang.com/minecraft/profile/lookup/name/" + username
     request, status = getapi(mojangapiurl)
 
     usernamefixed = request["name"]
