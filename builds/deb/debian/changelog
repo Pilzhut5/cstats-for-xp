@@ -1,3 +1,33 @@
+cstats (0.13.0.0) stable; urgency=medium
+
+  * [XP] added Debian packaging for Ubuntu 14.04+
+  * Hotfix - Fix crash when viewing Skylands or Farlands villages on RMC location map (by Pilzhut5)
+  * Added automatic refresh to RMC chat (by Pilzhut5)
+    * This can be disabled by toggling enableChatAutoRefresh to False
+  * Added API test mode to settings (by Pilzhut5)
+  * Added RMC trades option (by Pilzhut5)
+  * Added search to RMC villagelist (by Pilzhut5)
+    * By toggling quickTopSearch to True, the village list can also be searched without having to wait for the whole list to process
+  * Added nationlist tree mode (by Pilzhut5)
+    * This can be enabled by setting nationlistTreeMode to true, and showPlayersInNationTree can be toggled on to display members as well
+  * Added GUI and CLI editor configuration options for opening config file within cstats (by Pilzhut5)
+    * These can be tweaked using cliConfigEditing, guiEditor and cliEditor under the editor section of the config file
+  * Fixed various issues in RMC payout charts, enabled payout charts for RMC villagedetails, improved payout table formatting (by Pilzhut5)
+  * Config file internal code cleanup and addition of config section support
+  * Added 8 color mode for older terminal support (by Pilzhut5)
+    * This can be enabled by toggling eightColorMode to True
+  * Added country flag emoji support to RMC countries (by Pilzhut5)
+    * This can be enabled by toggling countryFlags to True
+  * Added additional splash texts (by Pilzhut5)
+  * .deb packaging improvements (by Pilzhut5)
+  * Added man page (by Pilzhut5)
+  * Added cstats logo ASCII art to README.md (by Pilzhut5)
+  * Allow y/n at yes/no prompts
+  * Fixed location maps saying "nothin" due to debug print statement (by Pilzhut5)
+  * Use more up to date URL for Mojang API endpoints (by Pilzhut5)
+
+ -- Pilzhut5 <pilzhut5@gmail.com>  Tue, 29 Dec 2026 21:48:00 +0100
+
 cstats (0.12.1.0) stable; urgency=medium
 
   * Fix crash when using the showConfigPath option on Linux and other Unix-like systems without the xdg-open command
