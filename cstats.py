@@ -793,7 +793,6 @@ class RetroMC:
                 print("Output format:\nActivity week | Activity score | Activity payout\n")
                 listfmt = "{week} | {score} | ${payout}"
             else:
-                #RMprint(f'{"WEEK":^8} | {"ACTIVITY":^{maxScoreLength}} | {"PAYOUT":^{maxPayoutLength}}')
                 print("{:^8} | {:^{}} | {:^{}}".format("WEEK", "ACTIVITY", maxScoreLength, "PAYOUT", maxPayoutLength))
                 listfmt = "{week:8} | {score:{maxScoreLength}} | ${payout:{maxPayoutLength}}"
 
